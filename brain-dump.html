@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Dump</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f5f3ff 0%, #faf9f7 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .header i {
+            font-size: 28px;
+            color: #7f77dd;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e5e5e5;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            margin-bottom: 12px;
+            background: white;
+            color: #1a1a1a;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #7f77dd;
+            box-shadow: 0 0 0 3px rgba(127, 119, 221, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .field-group {
+            margin-bottom: 16px;
+        }
+
+        .buttons-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .category-btn {
+            padding: 8px 14px;
+            border: 1px solid #e5e5e5;
+            background: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .category-btn:hover {
+            border-color: #7f77dd;
+            background: #f5f3ff;
+        }
+
+        .category-btn.active {
+            background: #7f77dd;
+            color: white;
+            border-color: #7f77dd;
+        }
+
+        .category-btn.active.teal {
+            background: #1d9e75;
+            border-color: #1d9e75;
+        }
+
+        .category-btn.active.coral {
+            background: #d85a30;
+            border-color: #d85a30;
+        }
+
+        .category-btn.active.pink {
+            background: #d4537e;
+            border-color: #d4537e;
+        }
+
+        .priority-section {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .priority-section select {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .capture-btn {
+            width: 100%;
+            padding: 14px;
+            background: #7f77dd;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .capture-btn:hover {
+            background: #6a63c9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(127, 119, 221, 0.3);
+        }
+
+        .capture-btn:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #e24b4a;
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 12px;
+        }
+
+        .recent-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 30px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .capture-item {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            transition: all 0.2s;
+        }
+
+        .capture-item:hover {
+            border-color: #7f77dd;
+            box-shadow: 0 2px 8px rgba(127, 119, 221, 0.1);
+        }
+
+        .capture-accent {
+            width: 3px;
+            height: 100%;
+            border-radius: 2px;
+            flex-shrink: 0;
+            background: #7f77dd;
+        }
+
+        .capture-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .capture-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .capture-text {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+
+        .capture-meta {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+            background: #eeedfe;
+            color: #534ab7;
+        }
+
+        .badge.teal {
+            background: #e1f5ee;
+            color: #0f6e56;
+        }
+
+        .badge.coral {
+            background: #faece7;
+            color: #993c1d;
+        }
+
+        .badge.pink {
+            background: #fbeaf0;
+            color: #993556;
+        }
+
+        .timestamp {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .delete-btn:hover {
+            color: #e24b4a;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 32px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        .info-box {
+            background: #e6f1fb;
+            border: 1px solid #85b7eb;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .info-box i {
+            font-size: 16px;
+            color: #378add;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .info-box-text {
+            font-size: 13px;
+            color: #185fa5;
+            line-height: 1.5;
+        }
+
+        .copy-to-notion {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .capture-item {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="ti ti-feather-2"></i>
+            <h1>Brain Dump</h1>
+        </div>
+
+        <div class="card">
+            <div class="field-group">
+                <input type="text" id="noteTitle" placeholder="Quick thought…" style="font-size: 16px; font-weight: 500; margin-bottom: 16px;">
+            </div>
+
+            <div class="field-group">
+                <textarea id="noteContent" placeholder="Details, ideas, inspiration…"></textarea>
+            </div>
+
+            <div class="buttons-row">
+                <button class="category-btn" data-cat="idea">
+                    <i class="ti ti-bulb"></i> Idea
+                </button>
+                <button class="category-btn" data-cat="research">
+                    <i class="ti ti-book"></i> Research
+                </button>
+                <button class="category-btn" data-cat="snippet">
+                    <i class="ti ti-quote"></i> Snippet
+                </button>
+                <button class="category-btn" data-cat="todo">
+                    <i class="ti ti-checkbox"></i> Todo
+                </button>
+            </div>
+
+            <div class="priority-section">
+                <select id="prioritySelect">
+                    <option value="neutral">No priority</option>
+                    <option value="high">🔴 High priority</option>
+                    <option value="low">⚪ Low priority</option>
+                </select>
+            </div>
+
+            <div id="errorMsg" class="error"></div>
+
+            <button class="capture-btn" id="captureBtn">
+                <i class="ti ti-send"></i> Capture to Notion
+            </button>
+
+            <div class="copy-to-notion">
+                💡 Tip: After capturing, copy the note and paste it into your Notion Brain Dump database
+            </div>
+        </div>
+
+        <div class="recent-title">
+            <i class="ti ti-history"></i>
+            Recent captures
+        </div>
+
+        <div id="capturesList"></div>
+
+        <div class="info-box">
+            <i class="ti ti-bulb-off"></i>
+            <div class="info-box-text">
+                Captures are saved locally on this device. Copy-paste them into Notion or export to CSV for backup.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const categoryColors = {
+            idea: { class: '', label: 'Idea', badge: '' },
+            research: { class: 'teal', label: 'Research', badge: 'teal' },
+            snippet: { class: 'coral', label: 'Snippet', badge: 'coral' },
+            todo: { class: 'pink', label: 'Todo', badge: 'pink' }
+        };
+
+        let selectedCategory = null;
+        let selectedPriority = 'neutral';
+        let captures = JSON.parse(localStorage.getItem('braindumps') || '[]');
+
+        const noteTitle = document.getElementById('noteTitle');
+        const noteContent = document.getElementById('noteContent');
+        const prioritySelect = document.getElementById('prioritySelect');
+        const captureBtn = document.getElementById('captureBtn');
+        const capturesList = document.getElementById('capturesList');
+        const errorMsg = document.getElementById('errorMsg');
+
+        // Category buttons
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cat = btn.dataset.cat;
+                selectedCategory = selectedCategory === cat ? null : cat;
+                updateCategoryButtons();
+            });
+        });
+
+        function updateCategoryButtons() {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                const cat = btn.dataset.cat;
+                if (selectedCategory === cat) {
+                    btn.classList.add('active');
+                    if (categoryColors[cat].class) {
+                        btn.classList.add(categoryColors[cat].class);
+                    }
+                } else {
+                    btn.classList.remove('active', 'teal', 'coral', 'pink');
+                }
+            });
+        }
+
+        prioritySelect.addEventListener('change', (e) => {
+            selectedPriority = e.target.value;
+            errorMsg.textContent = '';
+        });
+
+        captureBtn.addEventListener('click', () => {
+            errorMsg.textContent = '';
+
+            if (!noteTitle.value.trim() && !noteContent.value.trim()) {
+                errorMsg.textContent = 'Add a title or content before capturing';
+                return;
+            }
+
+            const capture = {
+                id: Date.now(),
+                title: noteTitle.value || 'Untitled',
+                content: noteContent.value,
+                category: selectedCategory,
+                priority: selectedPriority,
+                timestamp: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+                fullDate: new Date().toISOString()
+            };
+
+            captures.unshift(capture);
+            if (captures.length > 50) captures = captures.slice(0, 50);
+            localStorage.setItem('braindumps', JSON.stringify(captures));
+
+            noteTitle.value = '';
+            noteContent.value = '';
+            selectedCategory = null;
+            selectedPriority = 'neutral';
+            prioritySelect.value = 'neutral';
+            updateCategoryButtons();
+            renderCaptures();
+
+            // Copy to clipboard for Notion
+            const notionText = `Title: ${capture.title}\nContent: ${capture.content}\nCategory: ${capture.category || 'general'}\nPriority: ${capture.priority}`;
+            navigator.clipboard.writeText(notionText).then(() => {
+                errorMsg.textContent = '✓ Copied to clipboard! Paste into Notion.';
+                errorMsg.style.color = '#52c77a';
+                setTimeout(() => { errorMsg.textContent = ''; errorMsg.style.color = '#e24b4a'; }, 3000);
+            });
+
+            renderCaptures();
+        });
+
+        function renderCaptures() {
+            if (captures.length === 0) {
+                capturesList.innerHTML = '<div class="empty-state"><i class="ti ti-inbox"></i><p>Your captures will appear here</p></div>';
+                return;
+            }
+
+            capturesList.innerHTML = captures.map(capture => {
+                const categoryInfo = categoryColors[capture.category];
+                const priorityEmoji = capture.priority === 'high' ? '🔴' : capture.priority === 'low' ? '⚪' : '';
+
+                return `<div class="capture-item">
+                    <div class="capture-accent" style="background: ${getColorForCategory(capture.category)}"></div>
+                    <div class="capture-content">
+                        <div class="capture-title">${escapeHtml(capture.title)}</div>
+                        ${capture.content ? `<div class="capture-text">${escapeHtml(capture.content.substring(0, 80))}${capture.content.length > 80 ? '…' : ''}</div>` : ''}
+                        <div class="capture-meta">
+                            ${categoryInfo ? `<span class="badge ${categoryInfo.badge}">${categoryInfo.label}</span>` : ''}
+                            ${priorityEmoji ? `<span class="badge">${priorityEmoji} ${capture.priority}</span>` : ''}
+                            <span class="timestamp">${capture.timestamp}</span>
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteCapture(${capture.id})" title="Delete">
+                        <i class="ti ti-x"></i>
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        function getColorForCategory(category) {
+            const colors = {
+                idea: '#7f77dd',
+                research: '#1d9e75',
+                snippet: '#d85a30',
+                todo: '#d4537e'
+            };
+            return colors[category] || '#888';
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        window.deleteCapture = (id) => {
+            captures = captures.filter(c => c.id !== id);
+            localStorage.setItem('braindumps', JSON.stringify(captures));
+            renderCaptures();
+        };
+
+        updateCategoryButtons();
+        renderCaptures();
+    </script>
+</body>
+</html>
